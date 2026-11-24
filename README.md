@@ -11,6 +11,23 @@ Live demo: https://vishalmysore.github.io/ontoCompute/ · Article: [docs/ARTICLE
 
 Inspired by Miodrag Cekikj, ["Give the Knowledge Layer Something to Compute: Foundry IQ and the Fabric IQ Ontology, Measured"](https://medium.com/p/56aea5e1549f) (AI Advances, October 2026).
 
+## The idea in plain English
+
+You have business rules (for example "dependencies are transitive" or "a package is release-blocked if it has a critical, open advisory"). There are two ways to get answers from them:
+
+1. **Prose mode:** paste the rules, written in English, and the facts into a prompt and let the LLM reason over them. It works on easy cases, but on deeper ones it skips a hop or drops a condition, and the answer can change from run to run.
+2. **Compiled mode:** write the rules once as formal OWL axioms and rules. A reasoner applies them, and the LLM does one small job: turn the question into a short query. The reasoner then returns the answer with a proof of how it was derived.
+
+Key points:
+
+- **The LLM is a translator, not a reasoner.** Its only task is natural language to query. Applying the rules is deterministic code, so the same question gives the same answer every time.
+- **Minimal LLM involvement over clear, predefined rules.** The rules are fixed in advance; the model never invents or interprets them.
+- **Proof for every answer.** Each result comes with the chain of rule applications behind it.
+- **Honest "I don't know".** If a question asks about something the ontology does not model, the query returns `NOT_IN_SCHEMA` instead of a made-up answer.
+- **Fair comparison.** Each rule exists twice, in English for prose mode and as formal code for compiled mode, so only the way the rules are applied differs.
+- **The cost moves to design time.** You model the domain and write the rules once; every later question is cheap, fast and checkable. This only works if the rules cover the questions people will ask.
+- **Caveat.** The reasoner and query language here are custom, not standard OWL or SPARQL tooling. For production, swap in a real reasoner and generate SPARQL.
+
 ## The world
 
 An invented open-source package ecosystem (`public/world/packages.ttl`): 14 packages, direct dependencies up to four hops deep, and five security advisories with a severity and a status. Three rules sit on top:
