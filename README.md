@@ -55,6 +55,22 @@ Gold answers come from running hand-written queries on the reasoner, and `tests/
 - The diagram is drawn with [Pele](https://pele.run). Stated dependencies are solid; inferred triples are dashed and appear for the selected question's proof, or all at once.
 - Models run on your GPU with [WebLLM](https://github.com/mlc-ai/web-llm). Every run is a fresh conversation at the temperature you pick.
 
+## Diagrams
+
+Three diagrams of how OntoCompute fits together, drawn for this fork.
+
+Where it sits in the five-layer ontology stack. It is built for the reasoning layer and is a demo in the others:
+
+![OntoCompute mapped to the five-layer ontology stack](docs/images/ontocompute-layers.png)
+
+How one question is answered in the two modes, and scored against the gold answers:
+
+![OntoCompute call flow: a question answered in prose and in compiled form, then scored](docs/images/ontocompute-call-flow.png)
+
+Which part of the browser app calls the next:
+
+![OntoCompute technology stack, showing which part calls the next](docs/images/ontocompute-tech-stack.png)
+
 ## Run it
 
 ```bash
